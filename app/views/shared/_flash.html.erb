@@ -1,0 +1,19 @@
+
+<% flash.each do |key, message| %>
+  <% alert_class = case key.to_sym
+      when :notice then "alert-success"
+      when :alert then "alert-error"
+      when :error then "alert-error"
+      else "alert-info"
+    end
+  %>
+
+  <div 
+    data-controller="flash"
+    data-flash-duration-value="4000" 
+    class="alert <%= alert_class %>  toast toast-top toast-end transition-opacity duration-500"
+  >
+    <span><%= message %></span>
+  </div>
+<% end %>
+
