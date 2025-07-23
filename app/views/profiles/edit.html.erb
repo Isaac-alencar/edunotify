@@ -1,0 +1,34 @@
+
+<div id="profile_modal" data-controller="profile-modal">
+  <div class="fixed inset-0 z-10 flex items-center justify-center backdrop-blur-sm bg-base-200/60">
+    <div class="card w-full max-w-lg shadow-xl bg-base-100 bg-opacity-80 backdrop-blur-md p-6">
+      <h2 class="text-2xl font-bold text-center mb-4">Complete Your Profile</h2>
+
+      <%= form_with model: current_user.profile, url: profile_path, method: :patch, class: "space-y-4" do |f| %>
+        <div class="form-control">
+          <%= f.label :name, class: "label" do %>
+            <span class="label-text">Name</span>
+          <% end %>
+          <%= f.text_field :name, class: "input input-bordered w-full" %>
+        </div>
+
+        <div class="form-control">
+          <span class="label-text mb-2">I am a:</span>
+          <div class="flex gap-4">
+            <% Profile.kinds.each_key do |kind_option| %>
+              <label class="label cursor-pointer flex items-center gap-2">
+                <%= f.radio_button :kind, kind_option, class: "radio radio-primary" %>
+                <span class="label-text capitalize"><%= kind_option %></span>
+              </label>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="form-control mt-6">
+          <%= f.submit "Save and Continue", class: "btn btn-primary w-full" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
