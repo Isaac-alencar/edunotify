@@ -2,7 +2,7 @@
 <% flash.each do |key, message| %>
   <% alert_class = case key.to_sym
       when :notice then "alert-success"
-      when :alert then "alert-error"
+      when :alert then "alert-info"
       when :error then "alert-error"
       else "alert-info"
     end
@@ -11,7 +11,7 @@
   <div 
     data-controller="flash"
     data-flash-duration-value="4000" 
-    class="alert <%= alert_class %>  toast toast-top toast-end transition-opacity duration-500"
+    class="alert <%= alert_class %>  toast toast-top toast-end transition-opacity duration-500 z-20"
   >
     <span><%= message %></span>
   </div>
