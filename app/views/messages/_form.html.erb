@@ -1,0 +1,35 @@
+<%= form_with model: message, url: messages_path, data: { turbo_frame: "new_message_modal", action: "turbo:submit-end->modal#close" } do |f| %>
+  <div class="form-control mb-4">
+    <%= f.label :title, class: "label" do %>
+      <span class="label-text">Title</span>
+    <% end %>
+    <%= f.text_field :title, class: "input input-bordered w-full" %>
+  </div>
+  <div class="form-control mb-4">
+    <%= f.label :content, class: "label" do %>
+      <span class="label-text">Content</span>
+    <% end %>
+    <%= f.text_area :content, class: "textarea textarea-bordered w-full", rows: 4 %>
+  </div>
+  <div class="form-control mb-4">
+    <%= f.label :links, class: "label" do %>
+      <span class="label-text">Links (optional)</span>
+    <% end %>
+    <%= f.text_area :links, class: "textarea textarea-bordered w-full", rows: 2, placeholder: "One per line or comma-separated" %>
+  </div>
+  <div class="form-control mb-6">
+    <%= f.label :category, class: "label" do %>
+      <span class="label-text">Category</span>
+    <% end %>
+    <div class="flex gap-4">
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Category</legend>
+        <%= f.select :category_id, Category.all.collect { |c| [ c.name, c.id ] }, { prompt: 'Select a category' }, class: 'select' %>
+      </fieldset>
+    </div>
+  </div>
+  <div class="flex justify-between items-center">
+    <%= f.submit "Create Message", class: "btn btn-primary" %>
+    <a href="#" data-action="click->modal#close" class="btn btn-base-200">Cancel</a>
+  </div>
+<% end %>

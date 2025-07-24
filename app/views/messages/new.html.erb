@@ -1,0 +1,11 @@
+<div class="flex items-center justify-center bg-base-200 min-h-screen">
+  <%= turbo_frame_tag "new_message_modal" do %>
+    <div class="card bg-base-100 shadow-xl w-full p-6 relative">
+      <button class="absolute top-4 right-4 btn btn-base-200 btn-sm btn-circle" data-action="click->modal#close">
+        ✕
+      </button>
+      <h2 class="text-xl font-bold mb-4">📝 New Message</h2>
+      <%= render "form", message: @message %>
+    </div>
+  <% end %>
+</div>
