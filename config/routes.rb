@@ -14,4 +14,5 @@ Rails.application.routes.draw do
   root "pages#index"
 
   resource :profile, only: [ :edit, :update ]
+  resources :messages, only: [ :new, :create ]
 end
