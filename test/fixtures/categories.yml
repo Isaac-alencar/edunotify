@@ -1,0 +1,8 @@
+announcement:
+  name: 'Announcement'
+  slug: 'announcement'
+
+exam_notices:
+  name: 'Exam Notices'
+  slug: 'exam-notices'
+
