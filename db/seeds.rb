@@ -1,9 +1,23 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+categories = [
+  { name: "Announcements", slug: "announcements" },
+  { name: "Academic Calendar Updates", slug: "academic-calendar" },
+  { name: "Class Cancellations", slug: "class-cancellations" },
+  { name: "Exam Notices", slug: "exam-notices" },
+  { name: "Results & Grades", slug: "results-grades" },
+  { name: "Events & Activities", slug: "events-activities" },
+  { name: "Clubs & Societies", slug: "clubs-societies" },
+  { name: "Lost & Found", slug: "lost-and-found" },
+  { name: "Fee & Payment Info", slug: "fee-payment" },
+  { name: "Library Notices", slug: "library-notices" },
+  { name: "Internship & Job Postings", slug: "career-opportunities" },
+  { name: "Health & Safety Alerts", slug: "health-safety" },
+  { name: "IT & Technical Support", slug: "it-support" },
+  { name: "Housing & Campus Facilities", slug: "housing-facilities" },
+  { name: "Student Council", slug: "student-council" }
+]
+
+categories.each do |category|
+  Category.find_or_create_by!(slug: category[:slug]) do |c|
+    c.name = category[:name]
+  end
+end
