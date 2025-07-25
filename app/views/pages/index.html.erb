@@ -22,31 +22,10 @@
       <% end %>
     </div>
     <!-- Message Card List -->
-    <div class="space-y-4">
-      <% Message.includes(:category).order(created_at: :desc).all.each do |message| %>
-        <div class="card shadow-md bg-base-300">
-          <div class="card-body">
-            <div class="flex items-center justify-between mb-2 flex-wrap md:flex-no-wrap">
-              <h2 class="card-title"><%= message.title %></h2>
-              <%= category_badge(message.category) %>
-            </div>
-            <p class="text-base-content">
-              <%= message.content %>
-            </p>
-            <% if message.links.present? %>
-              <div class="mt-4 text-sm text-base-content/80">
-                <% message.links.split(/[\n,]/).each do |link| %>
-                  <div>
-                    🔗 <%= link_to link.strip, link.strip, class: "link link-hover", target: "_blank", rel: "noopener" %>
-                  </div>
-                <% end %>
-              </div>
-            <% end %>
-            <div class="text-sm text-base-content/60 mt-4">
-              Posted <%= time_ago_in_words(message.created_at) %> ago
-            </div>
-          </div>
-        </div>
+    <%= turbo_stream_from "messages" %>
+    <div class="space-y-4" id="messages">
+      <% @messages.each do |message| %>
+        <%= render message, { message: message } %>
       <% end %>
     </div>
   </div>

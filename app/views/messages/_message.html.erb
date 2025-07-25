@@ -1,10 +1,23 @@
-<div class="card shadow-md bg-base-100">
+<div class="card shadow-md bg-base-300" id="<%= dom_id message %>">
   <div class="card-body">
-    <div class="flex items-center justify-between">
-      <h2 class="card-title">Submit Your Documents</h2>
-      <span class="badge badge-primary text-xs font-semibold">📝 Paperwork</span>
+    <div class="flex items-center justify-between mb-2 flex-wrap md:flex-no-wrap">
+      <h2 class="card-title"><%= message.title %></h2>
+      <%= category_badge(message.category) %>
     </div>
-    <p class="mt-2">All students must submit their enrollment forms by Friday. Visit the office for assistance.</p>
-    <div class="text-sm text-base-content/60 mt-2">Posted by: Admin Office · 2 days ago</div>
+    <p class="text-base-content">
+      <%= message.content %>
+    </p>
+    <% if message.links.present? %>
+      <div class="mt-4 text-sm text-base-content/80">
+        <% message.links.split(/[\n,]/).each do |link| %>
+          <div>
+            🔗 <%= link_to link.strip, link.strip, class: "link link-hover", target: "_blank", rel: "noopener" %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+    <div class="text-sm text-base-content/60 mt-4">
+      Posted <%= time_ago_in_words(message.created_at) %> ago
+    </div>
   </div>
 </div>

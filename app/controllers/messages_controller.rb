@@ -5,7 +5,11 @@ class MessagesController < ApplicationController
 
   def create
     @message = Message.create(message_params)
-    redirect_to root_path, notice: "Message published successfully"
+    flash.now[:notice] = "Message published with success"
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to root_path, notice: "Message published with success." }
+    end
   rescue ActiveRecord::RecordInvalid
     redirect_to root_path, error: "Could not publish this message"
   end
