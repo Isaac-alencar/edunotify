@@ -1,23 +1,35 @@
-<div class="card shadow-md bg-base-300" id="<%= dom_id message %>">
-  <div class="card-body">
-    <div class="flex items-center justify-between mb-2 flex-wrap md:flex-no-wrap">
-      <h2 class="card-title"><%= message.title %></h2>
-      <%= category_badge(message.category) %>
-    </div>
-    <p class="text-base-content">
+<div class="card bg-base-200 shadow-md border border-base-300" id="<%= dom_id message %>">
+  <div class="card-body p-4 space-y-2">
+    <!-- Title -->
+    <h2 class="text-xl font-semibold text-base-content">
+      <%= message.title %>
+      <!-- Category Badge -->
+      <% if message.category.present? %>
+        <div>
+          <span class="badge badge-sm badge-outline badge-success text-xs px-2 py-1">
+            <%= message.category.name.titleize %>
+          </span>
+        </div>
+      <% end %>
+    </h2>
+    <!-- Content -->
+    <p class="text-base-content/90 text-sm leading-relaxed">
       <%= message.content %>
     </p>
+    <!-- Links -->
     <% if message.links.present? %>
-      <div class="mt-4 text-sm text-base-content/80">
+      <div class="space-y-1">
         <% message.links.split(/[\n,]/).each do |link| %>
-          <div>
-            🔗 <%= link_to link.strip, link.strip, class: "link link-hover", target: "_blank", rel: "noopener" %>
+          <div class="text-sm">
+            <i class="text-accent"></i>
+            <%= link_to link.strip, link.strip, class: "link link-hover text-accent", target: "_blank", rel: "noopener" %>
           </div>
         <% end %>
       </div>
     <% end %>
-    <div class="text-sm text-base-content/60 mt-4">
-      Posted <%= time_ago_in_words(message.created_at) %> ago
+    <!-- Footer (optional, empty if interaction is off) -->
+    <div class="pt-3 border-t border-base-300 text-sm text-base-content/60">
+      <span><%= time_ago_in_words(message.created_at) %> ago</span>
     </div>
   </div>
 </div>
