@@ -1,4 +1,4 @@
-module User::Profiliable
+module User::Profileable
   extend ActiveSupport::Concern
 
   included do
