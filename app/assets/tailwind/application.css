@@ -5,6 +5,7 @@
 @source "../../../app/views/**/*";
 
 @plugin "daisyui";
+@plugin "@tailwindcss/typography";
 
 @plugin "daisyui/theme" {
   name: "icetree";
@@ -43,14 +44,17 @@
 
 input:-webkit-autofill {
   transition: background-color 5000s ease-in-out 0s;
-  -webkit-text-fill-color: theme('colors.base-content');
+  -webkit-text-fill-color: theme("colors.base-content");
 }
 
 input:-webkit-autofill:focus {
-  -webkit-text-fill-color: theme('colors.base-content');
+  -webkit-text-fill-color: theme("colors.base-content");
 }
 
 input:-webkit-autofill {
-  box-shadow: 0 0 0px 1000px theme('colors.base-100') inset;
+  box-shadow: 0 0 0px 1000px theme("colors.base-100") inset;
 }
 
+.ql-editor {
+  font-size: 1rem;
+}

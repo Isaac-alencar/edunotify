@@ -9,7 +9,10 @@
     <%= f.label :content, class: "label" do %>
       <span class="label-text">Content</span>
     <% end %>
-    <%= f.text_area :content, class: "textarea textarea-bordered w-full", rows: 4 %>
+    <div data-controller="quill">
+      <div data-quill-target="editor" class="rounded min-h-[200px]"></div>
+      <%= f.hidden_field :content, data: { quill_target: "input" } %>
+    </div>
   </div>
   <div class="form-control mb-4">
     <%= f.label :links, class: "label" do %>

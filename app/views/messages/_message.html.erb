@@ -1,4 +1,4 @@
-<div class="card bg-base-200 shadow-md border border-base-300" id="<%= dom_id message %>">
+<div class="card bg-base-200 shadow-md border border-base-300" id="<%= dom_id message %>" data-controller="expand-content" data-expand-content-expanded-value="false">
   <div class="card-body p-4 space-y-2">
     <!-- Title -->
     <h2 class="text-xl font-semibold text-base-content">
@@ -11,9 +11,14 @@
       <% end %>
     </h2>
     <!-- Content -->
-    <p class="text-base-content/90 text-sm leading-relaxed">
-      <%= message.content %>
-    </p>
+    <div data-expand-content-target="content" class="prose w-full text-base-content/90 text-sm leading-relaxed max-h-[8rem] transition-all duration-300 ease-in-out">
+      <%= raw message.content %>
+    </div>
+    <% if message.content.length > 100 %>
+      <button data-action="click->expand-content#toggle" class="mt-2 text-sm self-end text-accent hover:underline focus:outline-none">
+        <span data-expand-content-target="buttonText">See more</span>
+      </button>
+    <% end %>
     <!-- Links -->
     <% if message.links.present? %>
       <div class="space-y-1">
