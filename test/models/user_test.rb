@@ -18,4 +18,13 @@ class UserTest < ActiveSupport::TestCase
     user = User.new
     assert_nothing_raised { user.name }
   end
+
+  test "returns current subscription's category" do
+    category = Category.create!(name: "Updates")
+    user = users(:one)
+
+    user.profile.subscriptions.create!(category:)
+
+    assert_equal category.id, user.subscribed_category
+  end
 end
