@@ -5,5 +5,23 @@ class Message < ApplicationRecord
 
   scope :ordered, -> { includes(:category).order(created_at: :desc) }
 
-  after_create_commit -> { broadcast_prepend_to "messages" }
+  after_create_commit -> { broadcast_to_subscribed_categories }
+
+  private
+
+  def broadcast_to_subscribed_categories
+    broadcast_prepend_to(
+      "category_#{category.id}_messages",
+      target: "messages",
+      partial: "messages/message",
+      locals: { message: self }
+    )
+
+    broadcast_prepend_to(
+      "messages",
+      target: "messages",
+      partial: "messages/message",
+      locals: { message: self }
+    )
+  end
 end

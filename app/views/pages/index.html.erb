@@ -22,7 +22,11 @@
       <% end %>
     </div>
     <!-- Message Card List -->
-    <%= turbo_stream_from "messages" %>
+    <% if Current.profile.institution? %>
+      <%= turbo_stream_from "messages" %>
+    <% else %>
+      <%= turbo_stream_from "category_#{current_user.subscribed_category}_messages" %>
+    <% end %>
     <div class="space-y-4" id="messages">
       <% @messages.each do |message| %>
         <%= render message, { message: message } %>
