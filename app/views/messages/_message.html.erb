@@ -6,9 +6,7 @@
       <!-- Category Badge -->
       <% if message.category.present? %>
         <div>
-          <span class="badge badge-sm badge-outline badge-success text-xs px-2 py-1">
-            <%= message.category.name.titleize %>
-          </span>
+          <%= category_badge(message.category) %>
         </div>
       <% end %>
     </h2>
