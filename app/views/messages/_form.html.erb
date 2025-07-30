@@ -1,33 +1,32 @@
 <%= form_with model: message, url: messages_path, data: { turbo_frame: "new_message_modal", action: "turbo:submit-end->modal#close" } do |f| %>
   <div class="form-control mb-4">
     <%= f.label :title, class: "label" do %>
-      <span class="label-text">Title</span>
+      <span class="label-text text-base-content font-bold">Title</span>
     <% end %>
-    <%= f.text_field :title, class: "input input-bordered w-full" %>
+    <%= f.text_field :title, class: "input input-bordered w-full bg-base-300/60" %>
   </div>
   <div class="form-control mb-4">
     <%= f.label :content, class: "label" do %>
-      <span class="label-text">Content</span>
+      <span class="label-text text-base-content font-bold">Content</span>
     <% end %>
     <div data-controller="quill">
-      <div data-quill-target="editor" class="rounded min-h-[200px]"></div>
+      <div data-quill-target="editor" class="min-h-[200px] bg-base-300/60"></div>
       <%= f.hidden_field :content, data: { quill_target: "input" } %>
     </div>
   </div>
   <div class="form-control mb-4">
     <%= f.label :links, class: "label" do %>
-      <span class="label-text">Links (optional)</span>
+      <span class="label-text text-base-content font-bold">Links (optional)</span>
     <% end %>
-    <%= f.text_area :links, class: "textarea textarea-bordered w-full", rows: 2, placeholder: "One per line or comma-separated" %>
+    <%= f.text_area :links, class: "textarea textarea-bordered w-full bg-base-300/60", rows: 2, placeholder: "One per line or comma-separated" %>
   </div>
   <div class="form-control mb-6">
     <%= f.label :category, class: "label" do %>
-      <span class="label-text">Category</span>
+      <span class="label-text text-base-content font-bold">Category</span>
     <% end %>
     <div class="flex gap-4">
       <fieldset class="fieldset">
-        <legend class="fieldset-legend">Category</legend>
-        <%= f.select :category_id, Category.all.collect { |c| [ c.name, c.id ] }, { prompt: 'Select a category' }, class: 'select' %>
+        <%= f.select :category_id, Category.all.collect { |c| [ c.name, c.id ] }, { prompt: 'Select a category' }, class: 'select bg-base-300/60' %>
       </fieldset>
     </div>
   </div>
