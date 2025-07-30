@@ -8,4 +8,8 @@ class Current < ActiveSupport::CurrentAttributes
     self.profile = user.profile
     Time.zone    = user.time_zone if user.respond_to?(:time_zone)
   end
+
+  def institution?
+    self.profile&.institution?
+  end
 end

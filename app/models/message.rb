@@ -4,6 +4,7 @@ class Message < ApplicationRecord
   validates :title, :content, :category_id, presence: true
 
   scope :ordered, -> { includes(:category).order(created_at: :desc) }
+  scope :subscribed, ->(subs) { includes(:category).where(category: subs) }
 
   after_create_commit -> { broadcast_to_subscribed_categories }
 

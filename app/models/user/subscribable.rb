@@ -6,7 +6,7 @@ module User::Subscribable
     has_many :categories, through: :subscriptions
 
     def subscribed_category
-      current_category.id
+      current_category&.id
     end
 
     private
