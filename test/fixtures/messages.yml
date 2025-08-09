@@ -1,0 +1,19 @@
+ruby_tutorial:
+  title: "Ruby Programming Tutorial"
+  content: "Complete guide to Ruby programming language fundamentals and advanced concepts"
+  category: announcement
+
+python_guide:
+  title: "Python Development Guide"
+  content: "Learn Python programming with practical examples and best practices"
+  category: exam_notices
+
+ruby_exam:
+  title: "Final Ruby Exam"
+  content: "Comprehensive examination covering all Ruby programming topics discussed in class"
+  category: exam_notices
+
+web_development:
+  title: "Web Development with Ruby on Rails"
+  content: "Advanced tutorial on building web applications using Ruby on Rails framework"
+  category: announcement
