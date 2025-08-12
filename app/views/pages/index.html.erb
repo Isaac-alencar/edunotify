@@ -7,18 +7,42 @@
       <h1 class="text-3xl font-bold text-center">📌 School Board</h1>
       <% if Current.profile.institution? %>
         <div data-controller="modal">
-          <%= link_to "Publish message", new_message_path,
+          <%= link_to "Publish message",
+          new_message_path,
           class: "btn btn-primary",
           data: {
-            turbo_frame: 'new_message_modal',
-            action: "click->modal#open"
+            turbo_frame: "new_message_modal",
+            action: "click->modal#open",
           } %>
-          <div class="fixed inset-0 z-10 items-center justify-center bg-base-200/70 backdrop-blur-md hidden" data-modal-target="overlay">
+          <div
+            class="fixed inset-0 z-10 items-center justify-center bg-base-200/70 backdrop-blur-md hidden"
+            data-modal-target="overlay"
+          >
             <div class="w-full max-w-2xl p-4 mx-auto my-20">
               <%= turbo_frame_tag "new_message_modal" %>
             </div>
           </div>
         </div>
+      <% end %>
+    </div>
+    <div class="divider"></div>
+    <h3 class="text-lg">Search and Filter messages by</h3>
+    <div class="flex my-3 space-x-3">
+      <%= form_with model: Message, url: search_index_path, method: :get, class: 'inline-flex items-center gap-1' do |form| %>
+        <label class="input">
+          <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </g>
+          </svg>
+          <%= form.text_field :query, type: "search", placeholder: "Search" %>
+        </label>
+        <%= form.select :category_id,
+                    options_from_collection_for_select(Category.all, :id, :name),
+                    { include_blank: false, prompt: "Filter by Category" },
+                    { class: "select" } %>
+        <%= form.submit "Search", class: "btn btn-accent-content" %>
       <% end %>
     </div>
     <!-- Message Card List -->
@@ -29,7 +53,7 @@
     <% end %>
     <div class="space-y-4" id="messages">
       <% @messages.each do |message| %>
-        <%= render message, { message: message } %>
+        <%= render "messages/message", { message: message } %>
       <% end %>
     </div>
   </div>

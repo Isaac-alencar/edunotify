@@ -15,4 +15,7 @@ Rails.application.routes.draw do
 
   resource :profile, only: [ :edit, :update ]
   resources :messages, only: [ :new, :create ]
+  scope module: "messages" do
+    resources :search, only: [ :index ]
+  end
 end
